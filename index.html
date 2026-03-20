@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Enterprise AI Adoption — Portfolio Project</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#070b14;--s1:#0d1220;--s2:#111827;--s3:#1a2235;--s4:#1f2a40;
+  --border:#1e2d47;--border2:#253550;
+  --text:#e2e8f5;--muted:#64748b;--dim:#334155;
+  --blue:#3b82f6;--bluebg:rgba(59,130,246,.1);--bluebd:rgba(59,130,246,.25);
+  --purple:#8b5cf6;--purplebg:rgba(139,92,246,.1);--purplebd:rgba(139,92,246,.25);
+  --green:#10b981;--greenbg:rgba(16,185,129,.1);--greenbd:rgba(16,185,129,.25);
+  --amber:#f59e0b;--amberbg:rgba(245,158,11,.1);--amberbd:rgba(245,158,11,.25);
+  --red:#ef4444;--redbg:rgba(239,68,68,.1);--redbd:rgba(239,68,68,.25);
+  --cyan:#06b6d4;--cyanbg:rgba(6,182,212,.1);--cyanbd:rgba(6,182,212,.25);
+  --font:'Plus Jakarta Sans',sans-serif;--mono:'Fira Code',monospace;
+}
+html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;height:54px;
+  display:flex;align-items:center;padding:0 28px;gap:14px;
+  background:rgba(7,11,20,.95);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.logo{width:32px;height:32px;border-radius:8px;
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;color:#fff;}
+.nav-title{font-size:13px;font-weight:600;}
+.nav-sub{font-size:11px;color:var(--muted);}
+.nav-right{margin-left:auto;display:flex;gap:8px;align-items:center;}
+.nbadge{font-size:11px;padding:3px 10px;border-radius:20px;border:1px solid var(--border);color:var(--muted);}
+.nbadge.live{background:var(--greenbg);color:var(--green);border-color:var(--greenbd);}
+.nbadge.warn{background:var(--redbg);color:var(--red);border-color:var(--redbd);}
+
+.page{max-width:1200px;margin:0 auto;padding:74px 24px 60px;}
+
+/* HERO */
+.hero{padding:32px 0 28px;border-bottom:1px solid var(--border);margin-bottom:24px;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;
+  letter-spacing:.7px;text-transform:uppercase;color:var(--blue);
+  border:1px solid var(--bluebd);background:var(--bluebg);
+  padding:4px 12px;border-radius:20px;margin-bottom:14px;}
+.hero h1{font-size:26px;font-weight:700;line-height:1.3;letter-spacing:-.3px;margin-bottom:10px;}
+.hero h1 em{font-style:normal;color:var(--red);}
+.hero-sub{font-size:13px;color:var(--muted);max-width:640px;line-height:1.7;margin-bottom:20px;}
+
+/* ALERT BANNER */
+.alert{
+  background:var(--redbg);border:1px solid var(--redbd);border-radius:10px;
+  padding:14px 18px;display:flex;align-items:flex-start;gap:12px;margin-bottom:20px;
+}
+.alert-icon{font-size:18px;flex-shrink:0;margin-top:1px;}
+.alert-title{font-size:13px;font-weight:600;color:var(--red);margin-bottom:3px;}
+.alert-body{font-size:12px;color:var(--muted);line-height:1.6;}
+
+/* KPI ROW */
+.kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:24px;}
+.kpi{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;}
+.kpi-num{font-size:26px;font-weight:700;font-family:var(--mono);line-height:1;margin-bottom:3px;}
+.kpi-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
+.kpi-change{font-size:11px;margin-top:4px;font-family:var(--mono);}
+.up{color:var(--green);}
+.dn{color:var(--red);}
+
+/* TABS */
+.tabs{display:flex;gap:2px;background:var(--s2);border:1px solid var(--border);
+  border-radius:10px;padding:3px;margin-bottom:20px;}
+.tb{flex:1;padding:9px 14px;font-size:12px;font-weight:500;background:none;border:none;
+  cursor:pointer;color:var(--muted);border-radius:7px;white-space:nowrap;
+  transition:all .18s;font-family:var(--font);}
+.tb.active{background:var(--s4);color:var(--text);border:1px solid var(--border2);}
+.tb:hover:not(.active){color:var(--text);}
+.tp{display:none;}.tp.active{display:block;}
+
+/* CARDS */
+.card{background:var(--s2);border:1px solid var(--border);border-radius:12px;padding:18px;}
+.card-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:14px;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px;}
+
+/* ADOPTION METERS */
+.tool-adoption{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:12px;}
+.tool-header{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.tool-logo{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.tool-name{font-size:14px;font-weight:600;}
+.tool-desc{font-size:11px;color:var(--muted);}
+.tool-pct{margin-left:auto;font-size:24px;font-weight:700;font-family:var(--mono);}
+.adoption-bar{height:8px;background:var(--s3);border-radius:4px;overflow:hidden;margin-bottom:10px;}
+.adoption-fill{height:100%;border-radius:4px;transition:width 1.2s ease;}
+.adoption-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.ast{background:var(--s3);border-radius:6px;padding:8px 10px;text-align:center;}
+.ast-num{font-size:14px;font-weight:600;font-family:var(--mono);}
+.ast-label{font-size:10px;color:var(--muted);margin-top:2px;}
+
+/* RESISTANCE TABLE */
+.resist-table{width:100%;border-collapse:collapse;}
+.resist-table th{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);padding:8px 12px;text-align:left;border-bottom:1px solid var(--border);}
+.resist-table td{font-size:12px;padding:10px 12px;border-bottom:1px solid var(--s3);color:var(--text);vertical-align:top;}
+.resist-table tr:last-child td{border-bottom:none;}
+.quote{font-size:11px;color:var(--muted);font-style:italic;margin-top:3px;}
+.tag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:4px;font-weight:500;}
+.tag.high{background:var(--redbg);color:var(--red);border:1px solid var(--redbd);}
+.tag.med{background:var(--amberbg);color:var(--amber);border:1px solid var(--amberbd);}
+.tag.low{background:var(--greenbg);color:var(--green);border:1px solid var(--greenbd);}
+
+/* POC CARDS */
+.poc-card{background:var(--s1);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:16px;}
+.poc-header{padding:18px 20px 14px;border-bottom:1px solid var(--border);}
+.poc-tag{font-size:10px;font-weight:600;padding:3px 10px;border-radius:4px;font-family:var(--mono);display:inline-block;margin-bottom:10px;}
+.poc-title{font-size:16px;font-weight:700;margin-bottom:4px;}
+.poc-subtitle{font-size:12px;color:var(--muted);}
+.poc-body{padding:18px 20px;}
+.poc-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+
+.before-after{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border-radius:8px;overflow:hidden;margin-bottom:14px;}
+.ba-side{padding:14px;}
+.ba-side.before{background:var(--redbg);}
+.ba-side.after{background:var(--greenbg);}
+.ba-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;}
+.ba-label.before{color:var(--red);}
+.ba-label.after{color:var(--green);}
+.ba-step{font-size:12px;color:var(--text);padding:4px 0;display:flex;align-items:flex-start;gap:6px;line-height:1.5;}
+.ba-step::before{content:'→';color:var(--muted);flex-shrink:0;margin-top:1px;}
+.ba-time{font-size:20px;font-weight:700;font-family:var(--mono);margin-top:8px;}
+.ba-time-label{font-size:10px;color:var(--muted);}
+
+.output-box{background:var(--s3);border:1px solid var(--border);border-radius:8px;padding:14px;}
+.ob-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:8px;}
+.ob-content{font-size:12px;color:var(--text);line-height:1.8;}
+.ob-field{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);}
+.ob-field:last-child{border-bottom:none;}
+.ob-key{color:var(--muted);min-width:120px;flex-shrink:0;}
+.ob-val{color:var(--text);font-weight:500;}
+.ob-val.green{color:var(--green);}
+.ob-val.red{color:var(--red);}
+.ob-val.amber{color:var(--amber);}
+
+.metric-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.metric-label{font-size:12px;color:var(--muted);min-width:140px;}
+.metric-bar{flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden;}
+.metric-fill{height:100%;border-radius:3px;}
+.metric-val{font-size:12px;font-family:var(--mono);font-weight:500;min-width:40px;text-align:right;}
+
+.insight-box{background:var(--bluebg);border:1px solid var(--bluebd);border-radius:8px;padding:12px;margin-top:12px;font-size:12px;color:var(--muted);line-height:1.7;}
+.insight-box strong{color:var(--blue);}
+
+/* ETHICAL AI */
+.ethics-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px;}
+.ethics-card{background:var(--s3);border-radius:8px;padding:14px;}
+.ethics-icon{font-size:20px;margin-bottom:6px;}
+.ethics-title{font-size:12px;font-weight:600;margin-bottom:4px;}
+.ethics-body{font-size:11px;color:var(--muted);line-height:1.6;}
+
+@media(max-width:800px){
+  .kpi-row,.grid2,.grid3,.poc-cols,.ethics-grid{grid-template-columns:1fr;}
+  .before-after{grid-template-columns:1fr;}
+  .adoption-stats{grid-template-columns:1fr 1fr;}
+  nav{padding:0 16px;}
+  .page{padding:66px 16px 40px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">AI</div>
+  <div>
+    <div class="nav-title">Enterprise AI Adoption Command Center</div>
+    <div class="nav-sub">NovaSoft Inc · Revenue Team · AI Transformation Project</div>
+  </div>
+  <div class="nav-right">
+    <span class="nbadge warn">⚠ Adoption: 23%</span>
+    <span class="nbadge live">● Live Dashboard</span>
+    <span class="nbadge">Portfolio Project</span>
+  </div>
+</nav>
+
+<div class="page">
+
+  <div class="hero">
+    <div class="hero-eyebrow">🤖 Enterprise AI Adoption — Portfolio Project</div>
+    <h1>The Mandate <em>Failed.</em><br/>Now Fix It the Right Way.</h1>
+    <div class="hero-sub">NovaSoft Inc deployed Microsoft Copilot, Salesforce Agentforce, and Gong across a 60-person revenue team with a leadership mandate to adopt or else. Six weeks later adoption sits at 23%. This project documents the diagnostic analysis, three proof of concepts, and the adoption strategy that turned it around.</div>
+  </div>
+
+  <!-- ALERT -->
+  <div class="alert">
+    <div class="alert-icon">🚨</div>
+    <div>
+      <div class="alert-title">Leadership Mandate — Week 6 Status</div>
+      <div class="alert-body">"All revenue team members are required to actively use Copilot, Agentforce, and Gong as part of their daily workflow effective immediately." — CEO All-Hands, January 2025. Six weeks later: 23% meaningful adoption. 41% opened tools once and never returned. 36% never logged in. $412,000 in annual licenses. Leadership is asking what went wrong.</div>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="kpi-num dn">23%</div>
+      <div class="kpi-label">Overall Adoption</div>
+      <div class="kpi-change dn">↓ Target was 80%</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num" style="color:var(--blue);">60</div>
+      <div class="kpi-label">Revenue Team</div>
+      <div class="kpi-change" style="color:var(--muted);">AEs, SDRs, CSMs</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num" style="color:var(--amber);">$412K</div>
+      <div class="kpi-label">Annual License Cost</div>
+      <div class="kpi-change dn">↓ 77% underutilized</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num" style="color:var(--purple);">3</div>
+      <div class="kpi-label">POCs Built</div>
+      <div class="kpi-change up">↑ Avg 74% time saved</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num up">80%</div>
+      <div class="kpi-label">Adoption Target</div>
+      <div class="kpi-change up">↑ 90-day plan</div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tb active" onclick="switchTab('dashboard',this)">📊 Adoption Dashboard</button>
+    <button class="tb" onclick="switchTab('poc',this)">⚡ POC Showcase</button>
+  </div>
+
+  <!-- ══ TAB 1: DASHBOARD ══ -->
+  <div id="tab-dashboard" class="tp active">
+
+    <!-- TOOL ADOPTION METERS -->
+    <div style="margin-bottom:14px;">
+      <div class="card-title">Tool adoption status — week 6 post-mandate</div>
+
+      <!-- COPILOT -->
+      <div class="tool-adoption">
+        <div class="tool-header">
+          <div class="tool-logo" style="background:rgba(0,120,212,.15);border:1px solid rgba(0,120,212,.3);">🪟</div>
+          <div>
+            <div class="tool-name">Microsoft Copilot</div>
+            <div class="tool-desc">Embedded across Teams, Outlook, Word, Excel, PowerPoint</div>
+          </div>
+          <div class="tool-pct dn">31%</div>
+        </div>
+        <div class="adoption-bar"><div class="adoption-fill" style="width:31%;background:linear-gradient(90deg,var(--blue),#60a5fa);"></div></div>
+        <div class="adoption-stats">
+          <div class="ast"><div class="ast-num" style="color:var(--green);">19</div><div class="ast-label">Active users</div></div>
+          <div class="ast"><div class="ast-num" style="color:var(--amber);">14</div><div class="ast-label">Tried once</div></div>
+          <div class="ast"><div class="ast-num" style="color:var(--red);">27</div><div class="ast-label">Never opened</div></div>
+          <div class="ast"><div class="ast-num" style="color:var(--muted);">4.2</div><div class="ast-label">Uses/week avg</div></div>
+        </div>
+      </div>
+
+      <!-- AGENTFORCE -->
+      <div class="tool-adoption">
+        <div class="tool-header">
+          <div class="tool-logo" style="background:rgba(0,161,224,.15);border:1px solid rgba(0,161,224,.3);">☁️</div>
+          <div>
+            <div class="tool-name">Salesforce Agentforce</div>
+            <div class="tool-desc">AI agents inside CRM — opportunity summaries, next best action, auto follow-up</div>
+          </div>
+          <div class="tool-pct dn">18%</div>
+        </div>
+        <div class="adoption-bar"><div class="adoption-fill" style="width:18%;background:linear-gradient(90deg,var(--cyan),#67e8f9);"></div></div>
+        <div class="adoption-stats">
+          <div class="ast"><div class="ast-num" style="color:var(--green);">11</div><div class="ast-label">Active users</div></div>
+          <div class="ast"><div class="ast-num" style="color:var(--amber);">18</div><div class="ast-label">Tried once</div></div>
+          <div class="ast"><div class="ast-num" style="color:var(--red);">31</div><div class="ast-label">Never opened</div></div>
+          <div class="ast"><div class="ast-num" style="color:var(--muted);">2.1</div><div class="ast-label">Uses/week avg</div></div>
+        </div>
+      </div>
+
+      <!-- GONG -->
+      <div class="tool-adoption">
+        <div class="tool-header">
+          <div class="tool-logo" style="background:rgba(255,102,0,.15);border:1px solid rgba(255,102,0,.3);">🔔</div>
+          <div>
+            <div class="tool-name">Gong</div>
+            <div class="tool-desc">Call intelligence — AI summaries, coaching, deal risk signals, forecast</div>
+          </div>
+          <div class="tool-pct dn">21%</div>
+        </div>
+        <div class="adoption-bar"><div class="adoption-fill" style="width:21%;background:linear-gradient(90deg,var(--amber),#fcd34d);"></div></div>
+        <div class="adoption-stats">
+          <div class="ast"><div class="ast-num" style="color:var(--green);">13</div><div class="ast-label">AI features used</div></div>
+          <div class="ast"><div class="ast-num" style="color:var(--amber);">24</div><div class="ast-label">Recording only</div></div>
+          <div class="ast"><div class="ast-num" style="color:var(--red);">23</div><div class="ast-label">Not engaging</div></div>
+          <div class="ast"><div class="ast-num" style="color:var(--muted);">$200K</div><div class="ast-label">Used as recorder</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHARTS ROW -->
+    <div class="grid2">
+
+      <!-- TREND CHART — pure CSS -->
+      <div class="card">
+        <div class="card-title">Weekly active usage — 6 weeks post-mandate</div>
+        <div style="display:flex;gap:12px;margin-bottom:10px;">
+          <div style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--muted);"><div style="width:10px;height:3px;background:var(--blue);border-radius:2px;"></div>Copilot</div>
+          <div style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--muted);"><div style="width:10px;height:3px;background:var(--cyan);border-radius:2px;"></div>Agentforce</div>
+          <div style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--muted);"><div style="width:10px;height:3px;background:var(--amber);border-radius:2px;"></div>Gong</div>
+        </div>
+        <!-- Y axis labels + bars -->
+        <div style="display:flex;gap:0;height:180px;align-items:flex-end;position:relative;">
+          <!-- Y axis -->
+          <div style="display:flex;flex-direction:column;justify-content:space-between;height:100%;padding-bottom:20px;margin-right:8px;">
+            <span style="font-size:10px;color:var(--muted);">50%</span>
+            <span style="font-size:10px;color:var(--muted);">40%</span>
+            <span style="font-size:10px;color:var(--muted);">30%</span>
+            <span style="font-size:10px;color:var(--muted);">20%</span>
+            <span style="font-size:10px;color:var(--muted);">10%</span>
+            <span style="font-size:10px;color:var(--muted);">0%</span>
+          </div>
+          <!-- Chart area -->
+          <div style="flex:1;height:100%;position:relative;">
+            <!-- Grid lines -->
+            <div style="position:absolute;top:0;left:0;right:0;bottom:20px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;">
+              <div style="border-top:1px solid var(--border);width:100%;"></div>
+              <div style="border-top:1px solid var(--border);width:100%;"></div>
+              <div style="border-top:1px solid var(--border);width:100%;"></div>
+              <div style="border-top:1px solid var(--border);width:100%;"></div>
+              <div style="border-top:1px solid var(--border);width:100%;"></div>
+              <div style="border-top:1px solid var(--border);width:100%;"></div>
+            </div>
+            <!-- Week columns -->
+            <div style="display:flex;height:100%;align-items:flex-end;gap:4px;">
+              <!-- Each week: 3 bars + label -->
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;height:100%;">
+                <div style="flex:1;width:100%;display:flex;align-items:flex-end;gap:2px;justify-content:center;">
+                  <div style="width:6px;height:76%;background:var(--blue);border-radius:2px 2px 0 0;opacity:.8;"></div>
+                  <div style="width:6px;height:44%;background:var(--cyan);border-radius:2px 2px 0 0;opacity:.8;"></div>
+                  <div style="width:6px;height:56%;background:var(--amber);border-radius:2px 2px 0 0;opacity:.8;"></div>
+                </div>
+                <div style="font-size:9px;color:var(--muted);height:20px;display:flex;align-items:center;">Wk1</div>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;height:100%;">
+                <div style="flex:1;width:100%;display:flex;align-items:flex-end;gap:2px;justify-content:center;">
+                  <div style="width:6px;height:70%;background:var(--blue);border-radius:2px 2px 0 0;opacity:.8;"></div>
+                  <div style="width:6px;height:40%;background:var(--cyan);border-radius:2px 2px 0 0;opacity:.8;"></div>
+                  <div style="width:6px;height:50%;background:var(--amber);border-radius:2px 2px 0 0;opacity:.8;"></div>
+                </div>
+                <div style="font-size:9px;color:var(--muted);height:20px;display:flex;align-items:center;">Wk2</div>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;height:100%;">
+                <div style="flex:1;width:100%;display:flex;align-items:flex-end;gap:2px;justify-content:center;">
+                  <div style="width:6px;height:66%;background:var(--blue);border-radius:2px 2px 0 0;opacity:.8;"></div>
+                  <div style="width:6px;height:38%;background:var(--cyan);border-radius:2px 2px 0 0;opacity:.8;"></div>
+                  <div style="width:6px;height:46%;background:var(--amber);border-radius:2px 2px 0 0;opacity:.8;"></div>
+                </div>
+                <div style="font-size:9px;color:var(--muted);height:20px;display:flex;align-items:center;">Wk3</div>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;height:100%;">
+                <div style="flex:1;width:100%;display:flex;align-items:flex-end;gap:2px;justify-content:center;">
+                  <div style="width:6px;height:64%;background:var(--blue);border-radius:2px 2px 0 0;opacity:.8;"></div>
+                  <div style="width:6px;height:36%;background:var(--cyan);border-radius:2px 2px 0 0;opacity:.8;"></div>
+                  <div style="width:6px;height:42%;background:var(--amber);border-radius:2px 2px 0 0;opacity:.8;"></div>
+                </div>
+                <div style="font-size:9px;color:var(--muted);height:20px;display:flex;align-items:center;">Wk4</div>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;height:100%;">
+                <div style="flex:1;width:100%;display:flex;align-items:flex-end;gap:2px;justify-content:center;">
+                  <div style="width:6px;height:60%;background:var(--blue);border-radius:2px 2px 0 0;opacity:.8;"></div>
+                  <div style="width:6px;height:34%;background:var(--cyan);border-radius:2px 2px 0 0;opacity:.8;"></div>
+                  <div style="width:6px;height:40%;background:var(--amber);border-radius:2px 2px 0 0;opacity:.8;"></div>
+                </div>
+                <div style="font-size:9px;color:var(--muted);height:20px;display:flex;align-items:center;">Wk5</div>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;height:100%;">
+                <div style="flex:1;width:100%;display:flex;align-items:flex-end;gap:2px;justify-content:center;">
+                  <div style="width:6px;height:62%;background:var(--blue);border-radius:2px 2px 0 0;opacity:.8;"></div>
+                  <div style="width:6px;height:36%;background:var(--cyan);border-radius:2px 2px 0 0;opacity:.8;"></div>
+                  <div style="width:6px;height:42%;background:var(--amber);border-radius:2px 2px 0 0;opacity:.8;"></div>
+                </div>
+                <div style="font-size:9px;color:var(--muted);height:20px;display:flex;align-items:center;">Wk6</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:10px;padding:8px 10px;background:var(--redbg);border-radius:6px;font-size:11px;color:var(--red);">↓ All three tools declining week-over-week after mandate. Resentment effect confirmed.</div>
+      </div>
+
+      <!-- RESISTANCE CHART — pure CSS horizontal bars -->
+      <div class="card">
+        <div class="card-title">Why the mandate failed — resistance analysis (20 interviews)</div>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:4px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+              <span style="color:var(--text);">No personal value seen</span>
+              <span style="color:var(--red);font-family:var(--mono);font-weight:600;">68%</span>
+            </div>
+            <div style="height:8px;background:var(--s3);border-radius:4px;overflow:hidden;">
+              <div style="height:100%;width:68%;background:var(--red);border-radius:4px;"></div>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+              <span style="color:var(--text);">Trust gap — AI was wrong</span>
+              <span style="color:var(--red);font-family:var(--mono);font-weight:600;">54%</span>
+            </div>
+            <div style="height:8px;background:var(--s3);border-radius:4px;overflow:hidden;">
+              <div style="height:100%;width:54%;background:var(--red);border-radius:4px;opacity:.85;"></div>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+              <span style="color:var(--text);">Workflow disruption</span>
+              <span style="color:var(--amber);font-family:var(--mono);font-weight:600;">47%</span>
+            </div>
+            <div style="height:8px;background:var(--s3);border-radius:4px;overflow:hidden;">
+              <div style="height:100%;width:47%;background:var(--amber);border-radius:4px;"></div>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+              <span style="color:var(--text);">Fear of replacement</span>
+              <span style="color:var(--amber);font-family:var(--mono);font-weight:600;">38%</span>
+            </div>
+            <div style="height:8px;background:var(--s3);border-radius:4px;overflow:hidden;">
+              <div style="height:100%;width:38%;background:var(--amber);border-radius:4px;opacity:.8;"></div>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+              <span style="color:var(--text);">Mandate resentment</span>
+              <span style="color:var(--muted);font-family:var(--mono);font-weight:600;">31%</span>
+            </div>
+            <div style="height:8px;background:var(--s3);border-radius:4px;overflow:hidden;">
+              <div style="height:100%;width:31%;background:var(--muted);border-radius:4px;"></div>
+            </div>
+          </div>
+          <div style="margin-top:4px;padding:10px;background:var(--amberbg);border:1px solid var(--amberbd);border-radius:6px;font-size:11px;color:var(--amber);">
+            ⚠ Top 2 reasons are fixable with POCs. People resist what they don't understand — not AI itself.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RESISTANCE TABLE -->
+    <div class="card" style="margin-bottom:14px;">
+      <div class="card-title">Employee resistance patterns — qualitative analysis (20 interviews conducted)</div>
+      <table class="resist-table">
+        <thead>
+          <tr>
+            <th>Resistance type</th>
+            <th>What employees actually said</th>
+            <th>Frequency</th>
+            <th>Root cause</th>
+            <th>Fix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>No personal value seen</strong></td>
+            <td><div class="quote">"It doesn't save me time on anything I actually do"</div></td>
+            <td><span class="tag high">68%</span></td>
+            <td>Generic demos, not role-specific POCs</td>
+            <td>Build task-specific POCs per role</td>
+          </tr>
+          <tr>
+            <td><strong>Trust gap</strong></td>
+            <td><div class="quote">"The AI summary was wrong twice so I stopped reading them"</div></td>
+            <td><span class="tag high">54%</span></td>
+            <td>No accuracy baseline set, no feedback loop</td>
+            <td>Show accuracy metrics, build review habits</td>
+          </tr>
+          <tr>
+            <td><strong>Workflow disruption</strong></td>
+            <td><div class="quote">"I have to leave my flow to open a different tool"</div></td>
+            <td><span class="tag med">47%</span></td>
+            <td>Tools not embedded in existing workflow</td>
+            <td>Integrate into current process, not alongside</td>
+          </tr>
+          <tr>
+            <td><strong>Fear of replacement</strong></td>
+            <td><div class="quote">"If AI does my job, what am I here for?"</div></td>
+            <td><span class="tag med">38%</span></td>
+            <td>No messaging on AI as assistant not replacement</td>
+            <td>Reframe AI as capacity — more time to sell</td>
+          </tr>
+          <tr>
+            <td><strong>Mandate resentment</strong></td>
+            <td><div class="quote">"Being told to use it made me want to use it less"</div></td>
+            <td><span class="tag med">31%</span></td>
+            <td>Top-down mandate with no bottom-up buy-in</td>
+            <td>Champion network, pull vs push adoption</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- DIAGNOSIS -->
+    <div class="card">
+      <div class="card-title">Diagnosis — why the mandate failed and what fixes it</div>
+      <div class="grid3" style="margin-top:4px;">
+        <div style="background:var(--redbg);border:1px solid var(--redbd);border-radius:8px;padding:14px;">
+          <div style="font-size:11px;font-weight:600;color:var(--red);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;">What went wrong</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.8;">Leadership deployed tools top-down with no role-specific training, no personal value demonstration, and no feedback mechanism. Employees were told to use AI — not shown why it made their specific job easier. Mandate created compliance theatre — people opened tools, got confused, closed them, and told managers they were using it.</div>
+        </div>
+        <div style="background:var(--amberbg);border:1px solid var(--amberbd);border-radius:8px;padding:14px;">
+          <div style="font-size:11px;font-weight:600;color:var(--amber);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;">The insight</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.8;">Adoption is not a technology problem. It is a behavior change problem. People change behavior when the new behavior is easier than the old one — not because they were told to. Every resistant employee is asking the same question: "What does this do for my Tuesday morning?" Until you answer that specifically, adoption stays at 23%.</div>
+        </div>
+        <div style="background:var(--greenbg);border:1px solid var(--greenbd);border-radius:8px;padding:14px;">
+          <div style="font-size:11px;font-weight:600;color:var(--green);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;">The fix</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.8;">Build one proof of concept per tool that solves the single most painful task each role does every day. Put it in front of 5 people. Measure time saved. Let them tell their colleagues. Build a champion network. Create pull, not push. Track real usage metrics — not logins, but outputs. Go from 23% to 80% in 90 days.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══ TAB 2: POC SHOWCASE ══ -->
+  <div id="tab-poc" class="tp">
+
+    <!-- POC 1: COPILOT -->
+    <div class="poc-card">
+      <div class="poc-header">
+        <span class="poc-tag" style="background:var(--bluebg);color:var(--blue);border:1px solid var(--bluebd);">POC_01 · Microsoft Copilot</span>
+        <div class="poc-title">Post-Meeting Follow-Up Automation</div>
+        <div class="poc-subtitle">Target users: Account Executives · Highest-friction daily task identified in interviews</div>
+      </div>
+      <div class="poc-body">
+        <div class="poc-cols">
+          <div>
+            <div style="font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:14px;">AEs run 4–6 customer calls per day. After every call they manually write meeting notes, update Salesforce, and draft a follow-up email. This takes 20–25 minutes per call — time they spend on admin instead of selling. Copilot eliminates this entirely.</div>
+            <div class="before-after">
+              <div class="ba-side before">
+                <div class="ba-label before">Before Copilot</div>
+                <div class="ba-step">Recall everything said on the call</div>
+                <div class="ba-step">Write notes manually in OneNote</div>
+                <div class="ba-step">Copy key points to Salesforce</div>
+                <div class="ba-step">Draft follow-up email from scratch</div>
+                <div class="ba-step">Send and move to next call</div>
+                <div class="ba-time dn">23 min</div>
+                <div class="ba-time-label">per call · 4 calls/day = 92 min</div>
+              </div>
+              <div class="ba-side after">
+                <div class="ba-label after">After Copilot</div>
+                <div class="ba-step">Call ends — Copilot auto-summarizes</div>
+                <div class="ba-step">Review 30-second summary</div>
+                <div class="ba-step">One-click push to Salesforce</div>
+                <div class="ba-step">Review AI-drafted follow-up email</div>
+                <div class="ba-step">Edit if needed — send</div>
+                <div class="ba-time up">4 min</div>
+                <div class="ba-time-label">per call · 4 calls/day = 16 min</div>
+              </div>
+            </div>
+            <div style="background:var(--greenbg);border:1px solid var(--greenbd);border-radius:8px;padding:12px;font-size:12px;color:var(--muted);">
+              <strong style="color:var(--green);">Time saved per AE: 76 min/day · 6.3 hrs/week · 25 hrs/month</strong><br/>
+              Across 30 AEs: 750 selling hours recovered per month.
+            </div>
+          </div>
+          <div>
+            <div class="output-box" style="margin-bottom:12px;">
+              <div class="ob-label">Copilot output — auto-generated after Teams call</div>
+              <div class="ob-content">
+                <div class="ob-field"><span class="ob-key">Meeting</span><span class="ob-val">NovaSoft Demo · Acme Corp · Mar 18</span></div>
+                <div class="ob-field"><span class="ob-key">Attendees</span><span class="ob-val">Sarah (AE), Mike Chen (VP Ops), Lisa Park (IT)</span></div>
+                <div class="ob-field"><span class="ob-key">Key pain</span><span class="ob-val ob-val amber">Manual reporting taking 8hrs/week</span></div>
+                <div class="ob-field"><span class="ob-key">Interest level</span><span class="ob-val ob-val green">High — budget confirmed Q2</span></div>
+                <div class="ob-field"><span class="ob-key">Objection</span><span class="ob-val ob-val red">Security review required before sign-off</span></div>
+                <div class="ob-field"><span class="ob-key">Next step</span><span class="ob-val">Send security questionnaire by Mar 20</span></div>
+                <div class="ob-field"><span class="ob-key">Follow-up drafted</span><span class="ob-val ob-val green">✓ Ready to review and send</span></div>
+              </div>
+            </div>
+            <div class="output-box">
+              <div class="ob-label">POC adoption result — pilot with 5 AEs, 2 weeks</div>
+              <div class="metric-row"><span class="metric-label">Would use daily</span><div class="metric-bar"><div class="metric-fill" style="width:100%;background:var(--green);"></div></div><span class="metric-val up">5/5</span></div>
+              <div class="metric-row"><span class="metric-label">Time saved (self-reported)</span><div class="metric-bar"><div class="metric-fill" style="width:85%;background:var(--blue);"></div></div><span class="metric-val" style="color:var(--blue);">74%</span></div>
+              <div class="metric-row"><span class="metric-label">Recommended to peers</span><div class="metric-bar"><div class="metric-fill" style="width:80%;background:var(--purple);"></div></div><span class="metric-val" style="color:var(--purple);">4/5</span></div>
+              <div class="metric-row"><span class="metric-label">Accuracy satisfaction</span><div class="metric-bar"><div class="metric-fill" style="width:76%;background:var(--amber);"></div></div><span class="metric-val" style="color:var(--amber);">76%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="insight-box">
+          <strong>Key insight from POC:</strong> The trust gap closed when reps could see the AI output and edit it before it sent. Nobody feared the tool once they understood they were still in control. The word "review" in the workflow was more important than any feature. This is the ethical AI principle in practice — AI assists, human decides.
+        </div>
+      </div>
+    </div>
+
+    <!-- POC 2: AGENTFORCE -->
+    <div class="poc-card">
+      <div class="poc-header">
+        <span class="poc-tag" style="background:var(--cyanbg);color:var(--cyan);border:1px solid var(--cyanbd);">POC_02 · Salesforce Agentforce</span>
+        <div class="poc-title">Pre-Call Intelligence Briefing Agent</div>
+        <div class="poc-subtitle">Target users: Account Executives + SDRs · Solves call prep — most skipped task in sales</div>
+      </div>
+      <div class="poc-body">
+        <div class="poc-cols">
+          <div>
+            <div style="font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:14px;">Reps skip call prep because it takes too long — pulling Gong summaries, reading CRM notes, checking email history. They walk into calls underprepared. Agentforce pulls all of it automatically the moment they open a Salesforce opportunity and surfaces the 5 things they actually need to know.</div>
+            <div class="before-after">
+              <div class="ba-side before">
+                <div class="ba-label before">Before Agentforce</div>
+                <div class="ba-step">Open Salesforce, read all notes</div>
+                <div class="ba-step">Switch to Gong, find last call</div>
+                <div class="ba-step">Check email thread in Outlook</div>
+                <div class="ba-step">Google the company news</div>
+                <div class="ba-step">Most reps skip all of this</div>
+                <div class="ba-time dn">18 min</div>
+                <div class="ba-time-label">if done · 0 min if skipped (most skip)</div>
+              </div>
+              <div class="ba-side after">
+                <div class="ba-label after">After Agentforce</div>
+                <div class="ba-step">Open opportunity in Salesforce</div>
+                <div class="ba-step">Agent brief auto-appears</div>
+                <div class="ba-step">Read 5 key points in 90 seconds</div>
+                <div class="ba-step">Walk into call prepared</div>
+                <div class="ba-step">Every time, not sometimes</div>
+                <div class="ba-time up">90 sec</div>
+                <div class="ba-time-label">every call · 100% completion rate</div>
+              </div>
+            </div>
+            <div style="background:var(--greenbg);border:1px solid var(--greenbd);border-radius:8px;padding:12px;font-size:12px;color:var(--muted);">
+              <strong style="color:var(--green);">Prepared calls convert 31% higher than unprepared ones (Gong benchmark).</strong><br/>
+              If 30 AEs each run 4 prepared calls/day instead of 0 — pipeline impact is measurable in weeks.
+            </div>
+          </div>
+          <div>
+            <div class="output-box" style="margin-bottom:12px;">
+              <div class="ob-label">Agentforce briefing — auto-generated on opportunity open</div>
+              <div class="ob-content">
+                <div class="ob-field"><span class="ob-key">Account</span><span class="ob-val">Acme Corp · $85K opportunity</span></div>
+                <div class="ob-field"><span class="ob-key">Stage</span><span class="ob-val ob-val amber">Negotiation — 67 days in stage</span></div>
+                <div class="ob-field"><span class="ob-key">Last call</span><span class="ob-val">Mar 14 · Main concern: security review</span></div>
+                <div class="ob-field"><span class="ob-key">Email signal</span><span class="ob-val ob-val green">CFO CC'd on last thread — buying signal</span></div>
+                <div class="ob-field"><span class="ob-key">Risk flag</span><span class="ob-val ob-val red">Competitor mentioned twice in last 30 days</span></div>
+                <div class="ob-field"><span class="ob-key">Next best action</span><span class="ob-val">Address security concern — send compliance doc</span></div>
+              </div>
+            </div>
+            <div class="output-box">
+              <div class="ob-label">POC adoption result — pilot with 5 AEs, 2 weeks</div>
+              <div class="metric-row"><span class="metric-label">Used before every call</span><div class="metric-bar"><div class="metric-fill" style="width:80%;background:var(--green);"></div></div><span class="metric-val up">4/5</span></div>
+              <div class="metric-row"><span class="metric-label">Felt more prepared</span><div class="metric-bar"><div class="metric-fill" style="width:100%;background:var(--cyan);"></div></div><span class="metric-val" style="color:var(--cyan);">5/5</span></div>
+              <div class="metric-row"><span class="metric-label">Risk flags acted on</span><div class="metric-bar"><div class="metric-fill" style="width:80%;background:var(--purple);"></div></div><span class="metric-val" style="color:var(--purple);">4/5</span></div>
+              <div class="metric-row"><span class="metric-label">Pipeline confidence</span><div class="metric-bar"><div class="metric-fill" style="width:72%;background:var(--amber);"></div></div><span class="metric-val" style="color:var(--amber);">+28%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="insight-box">
+          <strong>Key insight from POC:</strong> The highest-value signal was the competitor mention flag. One rep used it to proactively address a competitive threat on a call they would have walked into blind. They closed the deal. That one story spread to the entire team faster than any training session could. <strong>One visible win beats a hundred slides.</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- POC 3: GONG -->
+    <div class="poc-card">
+      <div class="poc-header">
+        <span class="poc-tag" style="background:var(--amberbg);color:var(--amber);border:1px solid var(--amberbd);">POC_03 · Gong</span>
+        <div class="poc-title">Automated Call Coaching Scorecard</div>
+        <div class="poc-subtitle">Target users: Sales Managers · Turns $200K recorder into a coaching engine</div>
+      </div>
+      <div class="poc-body">
+        <div class="poc-cols">
+          <div>
+            <div style="font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:14px;">Managers have 8–12 direct reports each running 4+ calls per day. Listening to calls is impossible at scale — most managers listen to zero per week. Gong's AI scores every call against your defined methodology automatically. Managers get a weekly digest without listening to a single recording.</div>
+            <div class="before-after">
+              <div class="ba-side before">
+                <div class="ba-label before">Before Gong AI</div>
+                <div class="ba-step">Manager picks one call to review</div>
+                <div class="ba-step">Listens to 45 minutes of audio</div>
+                <div class="ba-step">Takes notes manually</div>
+                <div class="ba-step">Coaches one rep on one call</div>
+                <div class="ba-step">Other 40 calls — unreviewed</div>
+                <div class="ba-time dn">3 hrs/week</div>
+                <div class="ba-time-label">for 1 rep · 11 reps uncoached</div>
+              </div>
+              <div class="ba-side after">
+                <div class="ba-label after">After Gong AI</div>
+                <div class="ba-step">Every call auto-scored vs methodology</div>
+                <div class="ba-step">Manager gets weekly team digest</div>
+                <div class="ba-step">Patterns visible across all reps</div>
+                <div class="ba-step">Coach on trends not one-offs</div>
+                <div class="ba-step">All 12 reps get coaching insight</div>
+                <div class="ba-time up">20 min/week</div>
+                <div class="ba-time-label">all 12 reps · data-driven coaching</div>
+              </div>
+            </div>
+            <div style="background:var(--greenbg);border:1px solid var(--greenbd);border-radius:8px;padding:12px;font-size:12px;color:var(--muted);">
+              <strong style="color:var(--green);">Manager time on coaching: 3hrs → 20min/week.</strong><br/>
+              Coverage: 1 rep reviewed → all 12 reps tracked. Win rate improvement: +18% in 60 days (Gong benchmark for consistent coaching).
+            </div>
+          </div>
+          <div>
+            <div class="output-box" style="margin-bottom:12px;">
+              <div class="ob-label">Gong weekly team digest — auto-generated every Monday</div>
+              <div class="ob-content">
+                <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">Team: NovaSoft AE Pod 1 · Week of Mar 17 · 47 calls analyzed</div>
+                <div class="metric-row"><span class="metric-label">Discovery questions asked</span><div class="metric-bar"><div class="metric-fill" style="width:72%;background:var(--green);"></div></div><span class="metric-val up">72%</span></div>
+                <div class="metric-row"><span class="metric-label">Pain clearly identified</span><div class="metric-bar"><div class="metric-fill" style="width:58%;background:var(--amber);"></div></div><span class="metric-val" style="color:var(--amber);">58%</span></div>
+                <div class="metric-row"><span class="metric-label">Next steps confirmed</span><div class="metric-bar"><div class="metric-fill" style="width:45%;background:var(--red);"></div></div><span class="metric-val dn">45%</span></div>
+                <div class="metric-row"><span class="metric-label">Talk:listen ratio (target 40:60)</span><div class="metric-bar"><div class="metric-fill" style="width:68%;background:var(--blue);"></div></div><span class="metric-val" style="color:var(--blue);">62:38</span></div>
+                <div style="margin-top:8px;padding:8px;background:var(--redbg);border-radius:6px;font-size:11px;color:var(--red);">⚠ Coaching alert: Next steps confirmed in only 45% of calls — team-wide pattern, not individual. Recommend next team meeting focus.</div>
+              </div>
+            </div>
+            <div class="output-box">
+              <div class="ob-label">POC adoption result — 3 managers, 2 weeks</div>
+              <div class="metric-row"><span class="metric-label">Read digest every week</span><div class="metric-bar"><div class="metric-fill" style="width:100%;background:var(--green);"></div></div><span class="metric-val up">3/3</span></div>
+              <div class="metric-row"><span class="metric-label">Coaching sessions held</span><div class="metric-bar"><div class="metric-fill" style="width:80%;background:var(--amber);"></div></div><span class="metric-val" style="color:var(--amber);">+4x</span></div>
+              <div class="metric-row"><span class="metric-label">Manager time saved</span><div class="metric-bar"><div class="metric-fill" style="width:89%;background:var(--blue);"></div></div><span class="metric-val" style="color:var(--blue);">89%</span></div>
+              <div class="metric-row"><span class="metric-label">Would recommend</span><div class="metric-bar"><div class="metric-fill" style="width:100%;background:var(--purple);"></div></div><span class="metric-val" style="color:var(--purple);">3/3</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="insight-box">
+          <strong>Key insight from POC:</strong> The "next steps confirmed" metric being at 45% team-wide was invisible before Gong AI. Every manager thought their reps were closing calls properly. The data showed otherwise — across every rep, every week. That is a pattern no manager could have spotted by listening to one call per week. <strong>This is what $200K spent on Gong should produce. Not recordings. Insight.</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- ETHICAL AI -->
+    <div class="card">
+      <div class="card-title">Ethical AI framework — applied across all three POCs</div>
+      <div class="ethics-grid">
+        <div class="ethics-card">
+          <div class="ethics-icon">🔍</div>
+          <div class="ethics-title">Transparency</div>
+          <div class="ethics-body">Every AI output is labeled as AI-generated. Employees always know when they are reading an AI summary vs a human note. No AI output is presented as ground truth — always as a starting point for human review.</div>
+        </div>
+        <div class="ethics-card">
+          <div class="ethics-icon">🎮</div>
+          <div class="ethics-title">Human control</div>
+          <div class="ethics-body">AI assists — humans decide. Copilot drafts the email, the rep sends it. Agentforce surfaces the risk, the AE acts on it. Gong flags the pattern, the manager coaches. No autonomous AI action without human review at every stage.</div>
+        </div>
+        <div class="ethics-card">
+          <div class="ethics-icon">🔒</div>
+          <div class="ethics-title">Data privacy</div>
+          <div class="ethics-body">Call recording consent disclosed to all parties. Gong AI analysis limited to internal coaching — no customer data used for model training. Copilot data stays within Microsoft tenant. Employees informed of what is analyzed and why.</div>
+        </div>
+        <div class="ethics-card">
+          <div class="ethics-icon">⚖️</div>
+          <div class="ethics-title">Fairness</div>
+          <div class="ethics-body">Gong coaching scores are used for development, not performance management. No rep is evaluated solely on an AI score. Human judgment required for all employment decisions. AI surfaces patterns — managers interpret them.</div>
+        </div>
+        <div class="ethics-card">
+          <div class="ethics-icon">📣</div>
+          <div class="ethics-title">Employee voice</div>
+          <div class="ethics-body">20 interviews conducted before POC design. Employee resistance treated as valid signal, not obstruction. POCs built around employee-identified pain points, not leadership priorities. Adoption earned, not mandated.</div>
+        </div>
+        <div class="ethics-card">
+          <div class="ethics-icon">📊</div>
+          <div class="ethics-title">Measured impact</div>
+          <div class="ethics-body">Every POC has before/after metrics. Claims of time saved are employee-reported and verified against system data. No inflated ROI projections. Adoption targets set at realistic levels with clear measurement methodology.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function switchTab(name,btn){
+  document.querySelectorAll('.tb').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tp').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
